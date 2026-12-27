@@ -141,48 +141,44 @@ const reviewStreak=(reviews)=>{
 };
 // Rutinas oficiales. "hist" = nombre con el que ya hay pesos guardados (el ejercicio se renombró, el historial se conserva).
 const SEED_PLANS=[
- {id:900003,seedV:3,updated:"2026-10-28",start:"2026-10-26",name:"📋 Rutina definitiva 4 días (L·M·J·V)",daysPerWeek:4,
-  info:{"goal": "Rutina definitiva: recomposición corporal (perder grasa manteniendo o ganando músculo).", "schedule": "Lunes, martes, jueves y viernes · 5:00–7:00 a. m.", "rest": "Miércoles — descanso activo: caminata de 25–30 min · movilidad opcional 5–10 min · sin entrenamiento intenso", "sections": [{"t": "Finalizadores", "items": ["Lunes y jueves: cardio LISS 15 min en caminadora inclinada (Zona 2: 116–135 bpm)", "Martes: abdomen — vacuum 3×30 s + plancha frontal 3×45 s", "Viernes: abdomen — crunch en polea alta 3×12–15 + elevación de piernas colgado 3×10–12"]}, {"t": "Seguimiento semanal", "items": ["Peso registrado al menos 4 mañanas", "Promedio semanal de peso calculado", "Cintura medida una vez bajo las mismas condiciones", "Fotos de progreso cada 2–4 semanas", "Cargas y repeticiones registradas", "Pasos diarios registrados", "Calorías y proteína cumplidas", "Sueño y energía evaluados"]}]},
-  checks:["Calentamiento general de 5–8 min", "Series progresivas de calentamiento antes del primer ejercicio pesado", "Compuestos: normalmente 1–3 RIR", "Aislamientos: normalmente 0–2 RIR, con técnica controlada", "Descanso en compuestos: 2–3 min", "Descanso en aislamientos: 1–2 min", "Registrar carga, repeticiones y RIR", "Aumentar la carga cuando se alcance el máximo del rango en todas las series con buena técnica", "No añadir series automáticamente si se está progresando"],
+ {id:900003,seedV:4,updated:"2026-12-27",start:"2026-12-28",name:"📋 Rutina recomposición 4 días v4 (L·M·J·V)",daysPerWeek:4,
+  info:{"sections": [{"t": "Cardio LISS opcional", "items": ["Lunes y jueves, 10-15 min a 116-135 bpm, solo si no resta sueño"]}], "goal": "Recomposición corporal, con prioridad en pectoral superior y hombro lateral", "schedule": "Lunes, martes, jueves y viernes · 5:00–7:00 a. m.", "rest": "Miércoles, sábado y domingo — descanso: caminata, 8,000 a 10,000 pasos"},
+  checks:["Calentar 5 min y hacer 2-3 series progresivas antes del primer ejercicio", "Compuestos con RIR 1-2 y aislamientos con RIR 0-1 solo en la última serie", "Al llegar al tope de repeticiones en todas las series, subir el peso 2-5%", "Semana 8: hacer la mitad de las series", "Si dormiste menos de 6 horas, recortar la sesión o saltarla"],
   days:[
-  {label:"Día 1",name:"TORSO A · Pecho Superior, Espalda y Hombro Lateral (Lunes)",exercises:[
-   {id:7101,name:"Press inclinado con mancuernas a 30°",muscle:"Pecho",emoji:"💪",tSets:4,tReps:"8-10",rest:"2.5 min · 1.er ejercicio, RIR 1-2"},
-   {id:7102,name:"Jalón al pecho en polea (agarre neutro o prono)",hist:"Jalón al pecho agarre neutro/cerrado",muscle:"Espalda",emoji:"💪",tSets:4,tReps:"8-10",rest:"2 min"},
-   {id:7103,name:"Press plano con mancuernas o máquina",hist:"Press plano máquina Hammer o Multipower",muscle:"Pecho",emoji:"💪",tSets:3,tReps:"10-12",rest:"2 min"},
-   {id:7104,name:"Remo Gironda o con apoyo en pecho",hist:"Remo apoyado en banco/máquina (codos 45°)",muscle:"Espalda",emoji:"💪",tSets:3,tReps:"10-12",rest:"2 min"},
-   {id:7105,name:"Elevaciones laterales en polea",muscle:"Hombros",emoji:"💪",tSets:4,tReps:"12-15",rest:"90 seg"},
-   {id:7106,name:"Curl de bíceps en banco inclinado",hist:"Curl inclinado con mancuernas",muscle:"Bíceps",emoji:"💪",tSets:3,tReps:"10",rest:"superserie ↓"},
-   {id:7107,name:"Extensión de tríceps en polea con cuerda",hist:"Extensión tríceps polea (cuerda)",muscle:"Tríceps",emoji:"💪",tSets:3,tReps:"12",rest:"90 seg · superserie"},
-   {id:7108,name:"Cardio LISS caminadora inclinada",muscle:"Cardio",emoji:"🏃",tSets:1,tReps:"15 min",rest:"Zona 2: 116–135 bpm · LISS 1",kind:"cardio"}]},
-  {label:"Día 2",name:"PIERNA A · Cuádriceps, Abductores, Isquios y Pantorrilla (Martes)",exercises:[
-   {id:7201,name:"Prensa de piernas",muscle:"Piernas",emoji:"🦵",tSets:4,tReps:"8-10",rest:"2.5 min"},
-   {id:7202,name:"Extensión de cuádriceps en máquina",hist:"Extensión de cuádriceps",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"12-15",rest:"90 seg · dropset en la última"},
-   {id:7203,name:"Máquina de abductores",muscle:"Glúteos",emoji:"🍑",tSets:3,tReps:"15",rest:"60 seg"},
-   {id:7204,name:"Peso muerto rumano con mancuernas",hist:"Peso muerto rumano",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"10-12",rest:"2 min"},
-   {id:7205,name:"Curl femoral tumbado o sentado",hist:"Curl de pierna acostado",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"10-12",rest:"90 seg"},
-   {id:7206,name:"Elevación de pantorrillas de pie",hist:"Elevación de talones de pie",muscle:"Piernas",emoji:"🦵",tSets:4,tReps:"12-15",rest:"60 seg"},
-   {id:7207,name:"Vacuum abdominal",muscle:"Core",emoji:"🔥",tSets:3,tReps:"30 s",rest:"Abs 1",block:"abs",kind:"time"},
-   {id:7208,name:"Plancha frontal",muscle:"Core",emoji:"🔥",tSets:3,tReps:"45 s",rest:"Abs 1",block:"abs",kind:"time"}]},
-  {label:"Día 3",name:"TORSO B · Hombro, Espalda Alta, Trapecio y Brazos (Jueves)",exercises:[
-   {id:7301,name:"Press inclinado en Smith o máquina articulada",hist:"Press inclinado en Multipower o Hammer",muscle:"Pecho",emoji:"💪",tSets:4,tReps:"8-10",rest:"2.5 min"},
-   {id:7302,name:"Remo con barra o mancuerna unilateral",hist:"Remo con barra o mancuerna a una mano",muscle:"Espalda",emoji:"💪",tSets:4,tReps:"8-10",rest:"2 min"},
-   {id:7303,name:"Aperturas / cruce de poleas en banco inclinado",hist:"Aperturas inclinadas en polea (cruce bajo)",muscle:"Pecho",emoji:"💪",tSets:3,tReps:"12-15",rest:"90 seg"},
-   {id:7304,name:"Jalón unilateral en polea (dorsal)",hist:"Jalón unilateral en polea",muscle:"Espalda",emoji:"💪",tSets:3,tReps:"10-12",rest:"90 seg"},
-   {id:7305,name:"Elevaciones laterales con mancuernas",muscle:"Hombros",emoji:"💪",tSets:4,tReps:"12-15",rest:"90 seg"},
-   {id:7306,name:"Pájaro / deltoides posterior en máquina o polea",hist:"Pájaros en Pec Deck invertido",muscle:"Hombros",emoji:"💪",tSets:3,tReps:"12-15",rest:"90 seg"},
-   {id:7307,name:"Encogimientos de hombros (trapecio)",muscle:"Espalda",emoji:"💪",tSets:3,tReps:"10-12",rest:"90 seg"},
-   {id:7308,name:"Curl martillo con mancuernas",muscle:"Bíceps",emoji:"💪",tSets:3,tReps:"10",rest:"superserie ↓"},
-   {id:7309,name:"Press francés o fondos en máquina",hist:"Fondos en paralelas (o Press francés)",muscle:"Tríceps",emoji:"💪",tSets:3,tReps:"10",rest:"90 seg · superserie"},
-   {id:7310,name:"Cardio LISS caminadora inclinada",muscle:"Cardio",emoji:"🏃",tSets:1,tReps:"15 min",rest:"Zona 2: 116–135 bpm · LISS 2",kind:"cardio"}]},
-  {label:"Día 4",name:"PIERNA B · Isquios, Glúteo, Abductores, Cuádriceps y Pantorrilla (Viernes)",exercises:[
-   {id:7401,name:"Hip Thrust o sentadilla búlgara",muscle:"Glúteos",emoji:"🍑",tSets:4,tReps:"8-10",rest:"2.5 min"},
-   {id:7402,name:"Prensa de piernas (pies altos y abiertos)",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"10-12",rest:"2 min"},
-   {id:7403,name:"Máquina de abductores",muscle:"Glúteos",emoji:"🍑",tSets:3,tReps:"15",rest:"60 seg"},
-   {id:7404,name:"Curl femoral sentado",hist:"Curl de pierna sentado",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"10-12",rest:"90 seg"},
-   {id:7405,name:"Zancadas / lunges caminando",hist:"Zancadas caminando",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"12 pasos x pierna",rest:"90 seg"},
-   {id:7406,name:"Elevación de pantorrillas sentado",hist:"Elevación de talones sentado",muscle:"Piernas",emoji:"🦵",tSets:4,tReps:"15",rest:"60 seg"},
-   {id:7407,name:"Crunch en polea alta",muscle:"Core",emoji:"🔥",tSets:3,tReps:"12-15",rest:"Abs 2",block:"abs"},
-   {id:7408,name:"Elevación de piernas colgado",muscle:"Core",emoji:"🔥",tSets:3,tReps:"10-12",rest:"Abs 2",block:"abs"}]}
+  {label:"Día 1",name:"TORSO A (Lunes)",exercises:[
+   {id:8101,name:"Press inclinado con mancuernas a 30°",muscle:"Pecho",emoji:"💪",tSets:4,tReps:"6-10",rest:"2.5 min · RIR 1-2"},
+   {id:8102,name:"Jalón al pecho en polea (agarre neutro o prono)",hist:"Jalón al pecho agarre neutro/cerrado",muscle:"Espalda",emoji:"💪",tSets:3,tReps:"8-12",rest:"2 min · RIR 1-2"},
+   {id:8103,name:"Press plano con mancuernas o máquina",hist:"Press plano máquina Hammer o Multipower",muscle:"Pecho",emoji:"💪",tSets:2,tReps:"8-12",rest:"2 min · RIR 1-2"},
+   {id:8104,name:"Remo Gironda o con apoyo en pecho",hist:"Remo apoyado en banco/máquina (codos 45°)",muscle:"Espalda",emoji:"💪",tSets:3,tReps:"8-12",rest:"2 min · RIR 1-2"},
+   {id:8105,name:"Elevaciones laterales en polea",muscle:"Hombros",emoji:"💪",tSets:4,tReps:"12-20",rest:"60-90 seg · RIR 0-1 en la última"},
+   {id:8106,name:"Curl de bíceps en banco inclinado",hist:"Curl inclinado con mancuernas",muscle:"Bíceps",emoji:"💪",tSets:3,tReps:"10-12",rest:"superserie ↓"},
+   {id:8107,name:"Extensión de tríceps sobre la cabeza en polea",muscle:"Tríceps",emoji:"💪",tSets:3,tReps:"10-12",rest:"90 seg"}]},
+  {label:"Día 2",name:"PIERNA A (Martes)",exercises:[
+   {id:8201,name:"Prensa de piernas",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"8-10",rest:"2.5 min · RIR 1-2"},
+   {id:8202,name:"Peso muerto rumano con mancuernas",hist:"Peso muerto rumano",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"8-10",rest:"2.5 min · RIR 2"},
+   {id:8203,name:"Extensión de cuádriceps en máquina",hist:"Extensión de cuádriceps",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"12-15",rest:"90 seg · RIR 0-1 en la última"},
+   {id:8204,name:"Curl femoral sentado",hist:"Curl de pierna sentado",muscle:"Piernas",emoji:"🦵",tSets:2,tReps:"10-12",rest:"90 seg"},
+   {id:8205,name:"Máquina de aductores",muscle:"Piernas",emoji:"🦵",tSets:2,tReps:"12-15",rest:"superserie ↓"},
+   {id:8206,name:"Máquina de abductores",muscle:"Glúteos",emoji:"🍑",tSets:2,tReps:"12-15",rest:"60 seg"},
+   {id:8207,name:"Elevación de pantorrillas de pie",hist:"Elevación de talones de pie",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"10-15",rest:"60 seg"},
+   {id:8208,name:"Crunch en polea alta",muscle:"Core",emoji:"🔥",tSets:3,tReps:"10-15",rest:"60 seg",block:"abs"}]},
+  {label:"Día 3",name:"TORSO B (Jueves)",exercises:[
+   {id:8301,name:"Press inclinado en Smith o máquina articulada",hist:"Press inclinado en Multipower o Hammer",muscle:"Pecho",emoji:"💪",tSets:3,tReps:"8-10",rest:"2.5 min · RIR 1-2"},
+   {id:8302,name:"Remo con barra o mancuerna unilateral",hist:"Remo con barra o mancuerna a una mano",muscle:"Espalda",emoji:"💪",tSets:3,tReps:"8-10",rest:"2 min · RIR 1-2"},
+   {id:8303,name:"Jalón unilateral en polea (dorsal)",hist:"Jalón unilateral en polea",muscle:"Espalda",emoji:"💪",tSets:3,tReps:"10-12",rest:"90 seg"},
+   {id:8304,name:"Aperturas / cruce de poleas en banco inclinado",hist:"Aperturas inclinadas en polea (cruce bajo)",muscle:"Pecho",emoji:"💪",tSets:3,tReps:"12-15",rest:"90 seg"},
+   {id:8305,name:"Elevaciones laterales con mancuernas",muscle:"Hombros",emoji:"💪",tSets:4,tReps:"12-20",rest:"60-90 seg · RIR 0-1 en la última"},
+   {id:8306,name:"Pájaro / deltoides posterior en máquina o polea",hist:"Pájaros en Pec Deck invertido",muscle:"Hombros",emoji:"💪",tSets:3,tReps:"12-15",rest:"60-90 seg"},
+   {id:8307,name:"Curl martillo con mancuernas",muscle:"Bíceps",emoji:"💪",tSets:2,tReps:"10-12",rest:"superserie ↓"},
+   {id:8308,name:"Press francés o fondos en máquina",hist:"Fondos en paralelas (o Press francés)",muscle:"Tríceps",emoji:"💪",tSets:2,tReps:"10-12",rest:"90 seg"}]},
+  {label:"Día 4",name:"PIERNA B (Viernes)",exercises:[
+   {id:8401,name:"Sentadilla búlgara",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"8-10 x pierna",rest:"2 min · RIR 1-2"},
+   {id:8402,name:"Hip Thrust",muscle:"Glúteos",emoji:"🍑",tSets:3,tReps:"8-12",rest:"2 min · RIR 1-2"},
+   {id:8403,name:"Curl femoral sentado",hist:"Curl de pierna sentado",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"10-12",rest:"90 seg"},
+   {id:8404,name:"Elevaciones laterales en polea",muscle:"Hombros",emoji:"💪",tSets:3,tReps:"12-20",rest:"60-90 seg · RIR 0-1 en la última"},
+   {id:8405,name:"Elevación de pantorrillas sentado",hist:"Elevación de talones sentado",muscle:"Piernas",emoji:"🦵",tSets:3,tReps:"12-15",rest:"60 seg"},
+   {id:8406,name:"Elevación de piernas colgado",muscle:"Core",emoji:"🔥",tSets:3,tReps:"10-12",rest:"60 seg",block:"abs"},
+   {id:8407,name:"Plancha lateral",muscle:"Core",emoji:"🔥",tSets:2,tReps:"30-45 s",rest:"45 seg",block:"abs"}]}
  ]},
  {id:900001,seedV:6,updated:"2026-10-21",name:"⚔️ 5 Días · Upper/Lower/Push/Pull/Legs",daysPerWeek:5,days:[
   {label:"Día 1",name:"UPPER · Torso Completo (Lunes)",exercises:[
@@ -268,9 +264,10 @@ const SEED_PLANS=[
  ]}
 ];
 const SEED_HIST_NAMES=new Set(SEED_PLANS.flatMap(p=>p.days.flatMap(d=>d.exercises.map(e=>e.hist||e.name))));
-const NUTRI_TARGET={kcal:2000,protein:160,carbs:210,fat:60};
-// Dieta vigente (25 oct 2026). Macros = suma real de cada alimento en FOOD_DB. Arroz, pollo, papa y verduras en peso COCIDO; avena seca; atún escurrido.
-// Grasa alternada por día: A = día de aguacate (100 g en la comida), B = día de crema de cacahuate (30 g en la colación).
+const NUTRI_TARGET={kcal:2050,protein:170,carbs:215,fat:57};
+// Dieta vigente desde el 28 dic 2026 (DIET_START): un menú por día de la semana (L M X J V S D). Macros = suma real de cada alimento en FOOD_DB.
+// Pollo, carnes, arroz, papa en peso COCIDO; avena seca; atún escurrido. El plátano de los días de gym se cuenta en el desayuno (n1).
+// A y B = menús anteriores (25 oct – 27 dic 2026): se conservan para que los días ya registrados no cambien de macros.
 const NUTRI_MENUS={
  A:{label:"Día de aguacate",days:"Lun · Mié · Vie · Dom",meals:[
   {id:"n1",time:"07:00 AM",title:"Desayuno",kcal:489,p:43,c:49,f:14,items:["2 huevos enteros + 150 g de claras", "2 tortillas de maíz", "150 g de papaya + 100 g de yogur griego natural alto en proteína"]},
@@ -284,10 +281,54 @@ const NUTRI_MENUS={
   {id:"n3",time:"04:30 PM",title:"Colación",kcal:547,p:40,c:61,f:19,items:["30 g de proteína en polvo + 40 g de avena (en seco)", "1 banana mediana + 30 g de crema de cacahuate (hoy toca más crema)", "Con agua o hielo"]},
   {id:"n4",time:"08:30 PM",title:"Cena",kcal:442,p:37,c:47,f:12,items:["120 g de atún en agua escurrido", "200 g de papa cocida", "200 g de ensalada o verduras + 10 g de aceite de oliva"]},
  ]},
+ L:{label:"Lunes · oficina, gym",icon:"💪",meals:[
+  {id:"n1",time:"07:10 AM",title:"Desayuno",kcal:594,p:44,c:76,f:14,items:["1 plátano antes del gym (4:50 am)", "2 huevos enteros + 150 g de claras", "2 tortillas de maíz", "150 g de papaya + 100 g de yogur griego natural"]},
+  {id:"n2",time:"12:00 PM",title:"Comida",kcal:618,p:55,c:63,f:15,items:["150 g de pollo cocido + 180 g de arroz cocido (bowl)", "200 g de verduras o ensalada + 60 g de aguacate"]},
+  {id:"n3",time:"04:30 PM",title:"Colación",kcal:383,p:36,c:33,f:13,items:["30 g de proteína en polvo + 40 g de avena (en seco)", "20 g de crema de cacahuate", "Con agua o hielo"]},
+  {id:"n4",time:"07:30 PM",title:"Cena",kcal:456,p:37,c:47,f:14,items:["120 g de tilapia cocida", "200 g de papa cocida", "200 g de verduras o ensalada + 10 g de aceite de oliva"]},
+ ]},
+ M:{label:"Martes · oficina, gym",icon:"💪",meals:[
+  {id:"n1",time:"07:10 AM",title:"Desayuno",kcal:594,p:44,c:76,f:14,items:["1 plátano antes del gym (4:50 am)", "2 huevos enteros + 150 g de claras", "2 tortillas de maíz", "150 g de papaya + 100 g de yogur griego natural"]},
+  {id:"n2",time:"12:00 PM",title:"Comida",kcal:578,p:44,c:58,f:18,items:["140 g de picadillo cocido, molida de res 90/10 (90% magra, 10% grasa)", "180 g de arroz cocido", "200 g de verduras o ensalada"]},
+  {id:"n3",time:"04:30 PM",title:"Colación",kcal:383,p:36,c:33,f:13,items:["30 g de proteína en polvo + 40 g de avena (en seco)", "20 g de crema de cacahuate", "Con agua o hielo"]},
+  {id:"n4",time:"07:30 PM",title:"Cena",kcal:493,p:39,c:51,f:15,items:["120 g de atún claro en agua, escurrido", "4 tostadas horneadas", "200 g de verduras o ensalada + 70 g de aguacate"]},
+ ]},
+ X:{label:"Miércoles · oficina, sin gym",icon:"🚶",meals:[
+  {id:"n1",time:"07:10 AM",title:"Desayuno",kcal:489,p:43,c:49,f:14,items:["2 huevos enteros + 150 g de claras", "2 tortillas de maíz", "150 g de papaya + 100 g de yogur griego natural"]},
+  {id:"n2",time:"12:00 PM",title:"Comida",kcal:645,p:57,c:66,f:18,items:["150 g de pollo cocido en fajitas", "4 tortillas de maíz", "200 g de verduras o ensalada + 60 g de aguacate"]},
+  {id:"n3",time:"04:30 PM",title:"Colación",kcal:488,p:38,c:59,f:14,items:["30 g de proteína en polvo + 40 g de avena (en seco)", "20 g de crema de cacahuate", "1 plátano", "Con agua o hielo"]},
+  {id:"n4",time:"07:30 PM",title:"Cena",kcal:467,p:37,c:47,f:14,items:["100 g de pollo cocido", "200 g de papa cocida", "200 g de verduras o ensalada + 10 g de aceite de oliva"]},
+ ]},
+ J:{label:"Jueves · casa, gym",icon:"💪",meals:[
+  {id:"n1",time:"07:10 AM",title:"Desayuno",kcal:594,p:44,c:76,f:14,items:["1 plátano antes del gym (4:50 am)", "2 huevos enteros + 150 g de claras", "2 tortillas de maíz", "150 g de papaya + 100 g de yogur griego natural"]},
+  {id:"n2",time:"12:00 PM",title:"Comida",kcal:601,p:55,c:62,f:15,items:["150 g de pollo cocido", "250 g de papa cocida", "200 g de verduras o ensalada + 60 g de aguacate"]},
+  {id:"n3",time:"04:30 PM",title:"Colación",kcal:383,p:36,c:33,f:13,items:["30 g de proteína en polvo + 40 g de avena (en seco)", "20 g de crema de cacahuate", "Con agua o hielo"]},
+  {id:"n4",time:"07:30 PM",title:"Cena",kcal:493,p:39,c:51,f:15,items:["120 g de atún claro en agua, escurrido", "4 tostadas horneadas", "200 g de verduras o ensalada + 70 g de aguacate"]},
+ ]},
+ V:{label:"Viernes · casa, gym",icon:"💪",meals:[
+  {id:"n1",time:"07:10 AM",title:"Desayuno",kcal:594,p:44,c:76,f:14,items:["1 plátano antes del gym (4:50 am)", "2 huevos enteros + 150 g de claras", "2 tortillas de maíz", "150 g de papaya + 100 g de yogur griego natural"]},
+  {id:"n2",time:"12:00 PM",title:"Comida",kcal:607,p:51,c:60,f:17,items:["150 g de bistec de res magro cocido", "180 g de arroz cocido", "200 g de verduras o ensalada + 30 g de aguacate"]},
+  {id:"n3",time:"04:30 PM",title:"Colación",kcal:383,p:36,c:33,f:13,items:["30 g de proteína en polvo + 40 g de avena (en seco)", "20 g de crema de cacahuate", "Con agua o hielo"]},
+  {id:"n4",time:"07:30 PM",title:"Cena",kcal:456,p:37,c:47,f:14,items:["120 g de tilapia cocida", "200 g de papa cocida", "200 g de verduras o ensalada + 10 g de aceite de oliva"]},
+ ]},
+ S:{label:"Sábado · sin gym",icon:"🚶",meals:[
+  {id:"n1",time:"07:10 AM",title:"Desayuno",kcal:489,p:43,c:49,f:14,items:["2 huevos enteros + 150 g de claras", "2 tortillas de maíz", "150 g de papaya + 100 g de yogur griego natural"]},
+  {id:"n2",time:"12:00 PM",title:"Comida",kcal:618,p:55,c:63,f:15,items:["150 g de pollo cocido + 180 g de arroz cocido (bowl)", "200 g de verduras o ensalada + 60 g de aguacate"]},
+  {id:"n3",time:"04:30 PM",title:"Colación",kcal:488,p:38,c:59,f:14,items:["30 g de proteína en polvo + 40 g de avena (en seco)", "20 g de crema de cacahuate", "1 plátano", "Con agua o hielo"]},
+  {id:"n4",time:"07:30 PM",title:"Cena",kcal:472,p:40,c:49,f:14,items:["3 quesadillas: 3 tortillas, 80 g de pollo cocido y 40 g de panela", "200 g de verduras o ensalada"]},
+ ]},
+ D:{label:"Domingo · comida libre",icon:"🍽️",free:true,meals:[
+  {id:"n1",time:"07:10 AM",title:"Desayuno",kcal:489,p:43,c:49,f:14,items:["2 huevos enteros + 150 g de claras", "2 tortillas de maíz", "150 g de papaya + 100 g de yogur griego natural"]},
+  {id:"n2",time:"12:00 PM",title:"Comida",kcal:0,p:0,c:0,f:0,free:true,items:["Comida libre en restaurante", "Para contarla: «Comí otra cosa»"]},
+  {id:"n3",time:"04:30 PM",title:"Colación",kcal:219,p:27,c:28,f:1,items:["30 g de proteína en polvo", "1 plátano", "Con agua o hielo"]},
+  {id:"n4",time:"07:30 PM",title:"Cena",kcal:323,p:28,c:38,f:7,items:["200 g de claras", "2 tortillas de maíz", "200 g de verduras o ensalada + 30 g de aguacate"]},
+ ]},
 };
 // El menú lo decide el día de la semana (no se elige a mano)
-const menuKeyFor=date=>[0,1,3,5].includes(new Date(date+"T12:00:00").getDay())?"A":"B";
-const NUTRI_MEALS=NUTRI_MENUS.A.meals;
+const DIET_START="2026-12-28";
+const menuKeyFor=date=>{const d=new Date(date+"T12:00:00").getDay();return date>=DIET_START?"DLMXJVS"[d]:[0,1,3,5].includes(d)?"A":"B"};
+const mealsFor=date=>NUTRI_MENUS[menuKeyFor(date)].meals;
+const NUTRI_MEALS=NUTRI_MENUS.L.meals;
 const NUTRI_ZERO={kcal:0,p:0,c:0,f:0};
 const addM=(a,b,k=1)=>({kcal:a.kcal+(b.kcal||0)*k,p:a.p+(b.p||0)*k,c:a.c+(b.c||0)*k,f:a.f+(b.f||0)*k});
 const roundM=m=>({kcal:Math.round(m.kcal),p:Math.round(m.p),c:Math.round(m.c),f:Math.round(m.f)});
@@ -445,7 +486,7 @@ const FOOD_DB=[
 ];
 // Recetas: una palabra arma varios alimentos editables ("batido con 100 g de avena" cambia solo la avena)
 const NUTRI_RECIPES=[
- {kw:"batido|licuado|shake|colaci[oó]n|malteada de prote[ií]na",items:[["Proteína hidrolizada (scoop)",1,"pz"],["Avena en hojuelas",40,"g"],["Plátano",1,"pz"],["Crema de cacahuate",10,"g"]]},
+ {kw:"batido|licuado|shake|colaci[oó]n|malteada de prote[ií]na",items:[["Proteína hidrolizada (scoop)",1,"pz"],["Avena en hojuelas",40,"g"],["Crema de cacahuate",20,"g"]]},
  {kw:"s[aá]ndwich|sandwich|sincronizada",items:[["Pan blanco de caja",2,"pz"],["Jamón de pavo",2,"pz"],["Queso manchego / amarillo",1,"pz"],["Mayonesa light",1,"cda"]]},
  {kw:"huevos a la mexicana|huevos revueltos|huevo revuelto|huevo a la mexicana",items:[["Huevo entero",2,"pz"],["Jitomate / pepino",0.5,"pz"],["Aceite de oliva",1,"cdita"]]},
  {kw:"omelette|omelet|omellete",items:[["Huevo entero",2,"pz"],["Clara de huevo",2,"pz"],["Champiñones / espinaca",1,"taza"],["Aceite de oliva",1,"cdita"]]},
@@ -535,7 +576,7 @@ const mealMin=t=>{const[hm,ap]=t.split(" ");let[h,m]=hm.split(":").map(Number);i
 
 /* ── Coach: qué falta, qué sobra y qué hacer ── */
 const COACH_ADD={
-  p:[{n:"1 lata de atún en agua",x:"Atún en agua (lata escurrida)",q:1,u:"pz"},{n:"1 scoop de proteína hidrolizada",x:"Proteína hidrolizada (scoop)",q:1,u:"pz"},{n:"4 claras de huevo",x:"Clara de huevo",q:4,u:"pz"},{n:"100 g de pechuga de pollo",x:"Pechuga de pollo",q:100,u:"g"},{n:"170 g de yogur griego",x:"Yogur griego natural",q:170,u:"g"}],
+  p:[{n:"1 scoop de proteína hidrolizada",x:"Proteína hidrolizada (scoop)",q:1,u:"pz"},{n:"4 claras de huevo",x:"Clara de huevo",q:4,u:"pz"},{n:"100 g de pechuga de pollo",x:"Pechuga de pollo",q:100,u:"g"},{n:"170 g de yogur griego",x:"Yogur griego natural",q:170,u:"g"},{n:"1 lata de atún en agua",x:"Atún en agua (lata escurrida)",q:1,u:"pz"}],
   c:[{n:"1 plátano",x:"Plátano",q:1,u:"pz"},{n:"2 tortillas de maíz",x:"Tortilla de maíz",q:2,u:"pz"},{n:"½ taza de arroz",x:"Arroz cocido",q:0.5,u:"taza"},{n:"40 g de avena",x:"Avena en hojuelas",q:40,u:"g"}],
   f:[{n:"40 g de aguacate",x:"Aguacate",q:40,u:"g"},{n:"15 g de crema de cacahuate",x:"Crema de cacahuate",q:15,u:"g"},{n:"1 cdita de aceite de oliva",x:"Aceite de oliva",q:1,u:"cdita"}],
 };
@@ -546,6 +587,9 @@ const NUTRI_CUTS={
   B:{n1:[["1 tortilla",65,2,13,1],["la papaya",65,1,16,0]],n2:[["60 g de arroz",78,2,17,0],["el aguacate",64,1,3,6]],n3:[["½ banana",53,1,13,0],["20 g de la crema de cacahuate",118,5,4,10]],n4:[["½ de la papa",87,2,20,0],["½ del aceite",44,0,0,5]]},
 };
 // Elige recortes de las comidas pendientes hasta cubrir el exceso, priorizando el macro que más se pasa
+const CUT_=(()=>{const n1=[["1 tortilla",65,2,13,1],["la papaya",65,1,16,0]],n3=[["20 g de la avena",76,3,14,1],["10 g de la crema de cacahuate",59,3,2,5]],arroz=["60 g de arroz",78,2,17,0],agu=["el aguacate",96,1,5,9],papa=["½ de la papa",87,2,20,0],aceite=["½ del aceite",44,0,0,5],tost=["1 tostada",50,1,9,1],agC=["½ del aguacate",56,1,3,5],tort=["1 tortilla",65,2,13,1],agCh=["el aguacate",48,1,3,4];
+  return{L:{n1,n2:[arroz,agu],n3,n4:[papa,aceite]},M:{n1,n2:[arroz],n3,n4:[tost,agC]},X:{n1,n2:[tort,agu],n3,n4:[papa,aceite]},J:{n1,n2:[["100 g de papa",87,2,20,0],agu],n3,n4:[tost,agC]},V:{n1,n2:[arroz,agCh],n3,n4:[papa,aceite]},S:{n1,n2:[arroz,agu],n3,n4:[tort]},D:{n1,n4:[tort,agCh]}}})();
+Object.assign(NUTRI_CUTS,CUT_);
 const pickCuts=(menuKey,pending,over)=>{
   const key=over.c/200>=over.f/65?"c":"f";
   const opts=[];for(const m of pending)for(const[n,kcal,p,c,f]of((NUTRI_CUTS[menuKey]||NUTRI_CUTS.A)[m.id]||[]))opts.push({meal:m.title,n,kcal,p,c,f});
@@ -567,6 +611,7 @@ const nutriCoach=(tot,menu,flags,nowMin,menuKey="A")=>{
   if(missed.length)tips.push({lvl:"info",t:"No has registrado "+missed.map(m=>m.title+" ("+m.time+")").join(" ni ")+".",d:"Si sí comiste, márcala abajo; si te la saltaste, el coach ya lo toma en cuenta."});
   const overNow=["kcal","c","f"].filter(k=>tot[k]>T[k]*1.05);
   const overProj=["kcal","c","f"].filter(k=>proj[k]>T[k]*1.08);
+  if(menu.free)return{tips:[...tips,{lvl:"ok",t:"Domingo: comida libre.",d:"Disfruta tu comida y sigue normal con lo demás. No te saltes comidas ni recortes el lunes; lo que cuenta es el promedio de la semana."}],proj:roundM(proj),pending,missed};
   if(overNow.length||overProj.length){
     const base=pending.length?proj:tot;const ks=pending.length?overProj:overNow;
     const now=overNow.map(k=>"+"+lbl(k,tot[k]-T[k])).join(", ");
@@ -917,16 +962,17 @@ function HoyModule({ctx}){
   const plan=plans.find(p=>p.id===activePlanId);
   const trainedToday=wkLogs.some(w=>w.date===tod);
   const ckToday=checkins.find(c=>c.date===tod);
-  const mealsDone=NUTRI_MEALS.filter(m=>(nutriLog[tod]||{})[m.id]).length;
+  const DAY_MEALS=mealsFor(tod);
+  const mealsDone=DAY_MEALS.filter(m=>(nutriLog[tod]||{})[m.id]).length;
   const habDone=habits.filter(h=>(comp[h.id]||{})[tod]).length;
   // progreso del día
-  const total=NUTRI_MEALS.length+habits.length+1+(plan?1:0);
+  const total=DAY_MEALS.length+habits.length+1+(plan?1:0);
   const done=mealsDone+habDone+(ckToday?1:0)+(plan&&trainedToday?1:0);
   const pct=total?Math.round(done/total*100):0;
   // próxima comida
   const toMin=t=>{const[hm,ap]=t.split(" ");let[h,m]=hm.split(":").map(Number);if(ap==="PM"&&h!==12)h+=12;if(ap==="AM"&&h===12)h=0;return h*60+m};
   const nowMin=now.getHours()*60+now.getMinutes();
-  const nextMeal=NUTRI_MEALS.find(m=>toMin(m.time)>=nowMin&&!(nutriLog[tod]||{})[m.id])||NUTRI_MEALS.find(m=>!(nutriLog[tod]||{})[m.id]);
+  const nextMeal=DAY_MEALS.find(m=>toMin(m.time)>=nowMin&&!(nutriLog[tod]||{})[m.id])||DAY_MEALS.find(m=>!(nutriLog[tod]||{})[m.id]);
   const minsTo=nextMeal?toMin(nextMeal.time)-nowMin:0;
   const toggleMeal=(id)=>{const was=(nutriLog[tod]||{})[id];setNutriLog(p=>({...p,[tod]:{...(p[tod]||{}),[id]:!was}}));if(!was)ping("🍽️ Comida registrada")};
   const toggleHab=(h)=>{const was=(comp[h.id]||{})[tod];setComp(p=>({...p,[h.id]:{...(p[h.id]||{}),[tod]:!was}}));if(!was)ping("✓ "+h.name)};
@@ -970,8 +1016,8 @@ function HoyModule({ctx}){
 
     {/* Comidas */}
     <div className="card">
-      <div className="sect" style={{justifyContent:"space-between"}}><span>🍽️ Comidas de hoy</span><span style={{color:"#6e727a",fontWeight:500}}>{mealsDone}/{NUTRI_MEALS.length}</span></div>
-      {NUTRI_MEALS.map(m=>{const on=!!(nutriLog[tod]||{})[m.id];return(
+      <div className="sect" style={{justifyContent:"space-between"}}><span>🍽️ Comidas de hoy</span><span style={{color:"#6e727a",fontWeight:500}}>{mealsDone}/{DAY_MEALS.length}</span></div>
+      {DAY_MEALS.map(m=>{const on=!!(nutriLog[tod]||{})[m.id];return(
         <div key={m.id} className="row" onClick={()=>toggleMeal(m.id)}>
           <Chk on={on}/>
           <div style={{flex:1,minWidth:0}}><div style={{fontSize:14,textDecoration:on?"line-through":"none",opacity:on?.55:1}}>{m.title}</div></div>
@@ -3230,13 +3276,18 @@ function GymHistorial({ctx}){
 
 /* ══════════ COMIDAS ══════════ */
 const SHOP_CATS=[{id:"prot",icon:"🥩",label:"Proteína"},{id:"carb",icon:"🍚",label:"Carbohidratos"},{id:"fruver",icon:"🥦",label:"Frutas y verduras"},{id:"lact",icon:"🥛",label:"Lácteos"},{id:"otro",icon:"🛒",label:"Otros"}];
-// Lista de compras para 7 días de la dieta vigente (25 oct 2026)
+// Compras de la dieta vigente (28 dic 2026): lo semanal y lo que se compra una vez al mes (4 semanas)
 const SHOP_BASE=[
-  {name:"Huevos — 14 piezas",cat:"prot"},{name:"Claras de huevo — 1.05 kg",cat:"prot"},{name:"Pechuga de pollo — 1.4 kg cruda aprox.",cat:"prot"},{name:"Atún en agua — 7 latas (~120 g escurrido c/u)",cat:"prot"},{name:"Proteína en polvo — 210 g",cat:"prot"},
-  {name:"Yogur griego natural alto en proteína — 700 g",cat:"lact"},
-  {name:"Arroz — 450 g en seco aprox.",cat:"carb"},{name:"Tortillas de maíz — 14 piezas",cat:"carb"},{name:"Avena — 280 g",cat:"carb"},{name:"Papa — 1.4 kg",cat:"carb"},
-  {name:"Papaya — 1.2 kg aprox.",cat:"fruver"},{name:"Bananas — 7 piezas",cat:"fruver"},{name:"Verduras variadas (comida) — 1.4 kg",cat:"fruver"},{name:"Verduras para ensalada (cena) — 1.4 kg",cat:"fruver"},{name:"Aguacate — 4 piezas medianas (~520 g de pulpa)",cat:"fruver"},
-  {name:"Crema de cacahuate — 130 g",cat:"otro"},{name:"Aceite de oliva — 70 g aprox.",cat:"otro"},
+  {name:"Pechuga de pollo sin hueso — 1.1 kg cruda",cat:"prot"},{name:"Molida de res 90/10 (90% magra, 10% grasa) — 200 g",cat:"prot"},{name:"Bistec de res magro — 200 g",cat:"prot"},{name:"Filete de tilapia — 300 g (2 filetes)",cat:"prot"},{name:"Huevos — 14 piezas",cat:"prot"},{name:"Claras pasteurizadas — 1.25 kg",cat:"prot"},
+  {name:"Yogur griego natural sin azúcar — 700 g",cat:"lact"},
+  {name:"Tortillas de maíz — 23 piezas (~700 g)",cat:"carb"},{name:"Papa — 1 kg",cat:"carb"},
+  {name:"Plátanos — 7",cat:"fruver"},{name:"Papaya — 1 de ~1.5 kg",cat:"fruver"},{name:"Aguacates medianos — 4 (2 maduros y 2 firmes)",cat:"fruver"},{name:"Brócoli — 700 g",cat:"fruver"},{name:"Calabacita — 600 g",cat:"fruver"},{name:"Jitomate — 500 g",cat:"fruver"},{name:"Pimiento y cebolla — 400 g",cat:"fruver"},{name:"Pepino — 400 g",cat:"fruver"},{name:"Zanahoria — 200 g",cat:"fruver"},{name:"Lechuga — 1 pieza",cat:"fruver"},
+];
+const SHOP_MONTH=[
+  {name:"Arroz — 1 kg",cat:"carb"},{name:"Avena — 1 kg",cat:"carb"},{name:"Tostadas horneadas — 32 piezas",cat:"carb"},
+  {name:"Atún claro en agua — 8 latas (~120 g escurridos c/u)",cat:"prot"},{name:"Proteína en polvo — 1 bote de ~900 g",cat:"prot"},
+  {name:"Queso panela — 200 g (congelar en porciones de 40 g)",cat:"lact"},
+  {name:"Crema de cacahuate sin azúcar — 500 g",cat:"otro"},{name:"Aceite de oliva — 250 ml",cat:"otro"},{name:"Creatina monohidratada — 150 g (opcional)",cat:"otro"},{name:"Sal, pimienta, comino, paprika, ajo y limones — lo que falte",cat:"otro"},
 ];
 function ShoppingList({ctx}){
   const{shopping,setShopping}=ctx;
@@ -3244,7 +3295,7 @@ function ShoppingList({ctx}){
   const add=()=>{const n=txt.trim();if(!n)return;setShopping(p=>[...p,{id:Date.now(),name:n,cat,done:false}]);setTxt("")};
   const toggle=id=>setShopping(p=>p.map(x=>x.id===id?{...x,done:!x.done}:x));
   const del=id=>setShopping(p=>p.filter(x=>x.id!==id));
-  const addBase=()=>{const have=new Set(shopping.map(s=>s.name.toLowerCase()));const add=SHOP_BASE.filter(b=>!have.has(b.name.toLowerCase())).map((b,i)=>({id:Date.now()+i,name:b.name,cat:b.cat,done:false}));if(add.length)setShopping(p=>[...p,...add])};
+  const addBase=(base)=>{const have=new Set(shopping.map(s=>s.name.toLowerCase()));const add=base.filter(b=>!have.has(b.name.toLowerCase())).map((b,i)=>({id:Date.now()+i,name:b.name,cat:b.cat,done:false}));if(add.length)setShopping(p=>[...p,...add])};
   const clearDone=()=>setShopping(p=>p.filter(x=>!x.done));
   const done=shopping.filter(s=>s.done).length;
   const byCat=SHOP_CATS.map(c=>({...c,items:shopping.filter(s=>s.cat===c.id)})).filter(c=>c.items.length>0);
@@ -3259,14 +3310,15 @@ function ShoppingList({ctx}){
         {SHOP_CATS.map(c=><button key={c.id} onClick={()=>setCat(c.id)} style={{padding:"5px 10px",borderRadius:999,border:"1px solid "+(cat===c.id?"#30d158":"rgba(255,255,255,.08)"),background:cat===c.id?"rgba(48,209,88,.12)":"transparent",color:cat===c.id?"#30d158":"#6e727a",fontSize:11,cursor:"pointer",fontFamily:"inherit"}}>{c.icon} {c.label}</button>)}
       </div>
       <div style={{display:"flex",gap:8,marginTop:11,flexWrap:"wrap"}}>
-        <button className="lbs" style={{fontSize:12}} onClick={addBase}>📋 Agregar básicos de mi dieta</button>
+        <button className="lbs" style={{fontSize:12}} onClick={()=>addBase(SHOP_BASE)}>📋 Compra de la semana</button>
+        <button className="lbs" style={{fontSize:12}} onClick={()=>addBase(SHOP_MONTH)}>📦 Compra del mes</button>
         {done>0&&<button className="lbs" style={{fontSize:12}} onClick={clearDone}>🧹 Quitar comprados ({done})</button>}
       </div>
     </div>
     {shopping.length===0?<div className="card" style={{textAlign:"center",padding:"26px 16px"}}>
       <div style={{fontSize:28}}>🛒</div>
       <div style={{fontSize:14,fontWeight:600,marginTop:8}}>Tu lista está vacía</div>
-      <div style={{fontSize:12,color:"#8b8f96",marginTop:4}}>Agrega productos o toca "Básicos de mi dieta" para llenarla de golpe.</div>
+      <div style={{fontSize:12,color:"#8b8f96",marginTop:4}}>Toca "Compra de la semana" o "Compra del mes" para llenarla de golpe.</div>
     </div>:byCat.map(c=>(
       <div key={c.id} className="card">
         <div className="sect">{c.icon} {c.label}</div>
@@ -3460,7 +3512,7 @@ function CuerpoNutricion({ctx}){
             <div style={{fontSize:10,color:st.col,marginTop:4}}>{st.txt}</div>
           </div>)})}
       </div>
-      {coach.pending.length>0&&<div style={{marginTop:12,fontSize:11,color:"#6e727a"}}>Si sigues el plan cierras en <b className="lmn" style={{color:"#c9ccd1"}}>{coach.proj.kcal} kcal · {coach.proj.p}P · {coach.proj.c}C · {coach.proj.f}G</b></div>}
+      {coach.pending.length>0&&!menu.free&&<div style={{marginTop:12,fontSize:11,color:"#6e727a"}}>Si sigues el plan cierras en <b className="lmn" style={{color:"#c9ccd1"}}>{coach.proj.kcal} kcal · {coach.proj.p}P · {coach.proj.c}C · {coach.proj.f}G</b></div>}
     </div>
 
     {/* Coach */}
@@ -3478,8 +3530,8 @@ function CuerpoNutricion({ctx}){
     <div className="card">
       <div className="sect" style={{justifyContent:"space-between"}}><span>⏰ Plan {isToday?"de hoy":"de "+dayLabel}</span></div>
       <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:12,padding:"7px 11px",background:"rgba(48,209,88,.07)",border:"1px solid rgba(48,209,88,.25)",borderRadius:10}}>
-        <span style={{fontSize:16}}>{menuKey==="A"?"🥑":"🥜"}</span>
-        <div style={{flex:1}}><div style={{fontSize:12,fontWeight:700,color:"#30d158"}}>{NUTRI_MENUS[menuKey].label}</div><div style={{fontSize:10,color:"#8b8f96"}}>{NUTRI_MENUS[menuKey].days} · se alterna solo según el día</div></div>
+        <span style={{fontSize:16}}>{NUTRI_MENUS[menuKey].icon||(menuKey==="A"?"🥑":"🥜")}</span>
+        <div style={{flex:1}}><div style={{fontSize:12,fontWeight:700,color:"#30d158"}}>{NUTRI_MENUS[menuKey].label}</div><div style={{fontSize:10,color:"#8b8f96"}}>{NUTRI_MENUS[menuKey].days?NUTRI_MENUS[menuKey].days+" · ":""}El menú cambia solo según el día</div></div>
       </div>
       {menu.meals.map((m,i)=>{
         const done=!!flags[m.id];const regs=bySlot[m.id]||[];const open=openMeal===m.id;
@@ -3492,8 +3544,8 @@ function CuerpoNutricion({ctx}){
                 <span className="lmn" style={{fontSize:10,color:"#FFB800",fontWeight:700}}>{m.time}</span>
                 <span style={{fontSize:13,fontWeight:700}}>{m.title}</span>
               </div>
-              <div className="lmn" style={{fontSize:10,color:"#6e727a",marginTop:3}}>{m.kcal} kcal · {m.p}P · {m.c}C · {m.f}G</div>
-              {done?<div style={{fontSize:11,color:"#30d158",marginTop:4}}>✓ Registrado{regs[0]?.t&&regs[0].t!=="—"?" "+regs[0].t:""}: {regs.length&&regs.some(e=>e.src!=="plan")?regs.map(e=>e.name).join(", "):(regs[0]?.k&&regs[0].k!==1?"porción ×"+regs[0].k:"tal cual el plan")} · <span className="lmn">{got.kcal} kcal · {got.p}P</span></div>
+              <div className="lmn" style={{fontSize:10,color:"#6e727a",marginTop:3}}>{m.free?"Libre · no se calcula":m.kcal+" kcal · "+m.p+"P · "+m.c+"C · "+m.f+"G"}</div>
+              {done?<div style={{fontSize:11,color:"#30d158",marginTop:4}}>✓ Registrado{regs[0]?.t&&regs[0].t!=="—"?" "+regs[0].t:""}: {regs.length&&regs.some(e=>e.src!=="plan")?regs.map(e=>e.name).join(", "):(regs[0]?.k&&regs[0].k!==1?"porción ×"+regs[0].k:m.free?"comida libre":"tal cual el plan")}{m.free&&!got.kcal?null:<> · <span className="lmn">{got.kcal} kcal · {got.p}P</span></>}</div>
               :<ul style={{margin:"5px 0 0",paddingLeft:16}}>{m.items.map((it,j)=><li key={j} style={{fontSize:11,color:"#999",lineHeight:1.55}}>{it}</li>)}</ul>}
             </div>
           </div>
@@ -3612,7 +3664,7 @@ function CuerpoNutricion({ctx}){
     <div className="card" style={{cursor:"pointer"}} onClick={()=>setShowInfo(v=>!v)}>
       <div className="sect" style={{justifyContent:"space-between",marginBottom:showInfo?10:0}}><span>📘 Regla 80/20 y batch cooking</span><span style={{color:"#6e727a"}}>{showInfo?"▴":"▾"}</span></div>
       {showInfo&&<div style={{display:"flex",flexDirection:"column",gap:7}}>
-        {[["🔄","Intercambio directo","Si vas a comer algo pesado en la noche (pizza, postre), baja el arroz de las 12 pm a media taza."],["🏦","Banco de calorías","Deja fuera la crema de cacahuate del batido y una tortilla: ahorras ~200 kcal para el fin de semana."],["🥩","Proteína intacta","Aunque te des el gusto, cumple tu cuota de pollo, huevo o proteína del día."],["🍱","Batch cooking","1 kg de arroz + 1 kg de pechuga/carne los domingos y miércoles. Tuppers listos = 2 min de microondas."]].map(([e,t,d])=>(
+        {[["🔄","Intercambio directo","Si vas a comer algo pesado en la noche (pizza, postre), baja el arroz de las 12 pm a media taza."],["🏦","Banco de calorías","El domingo la comida es libre: desayuna normal, cena ligero y no recortes el lunes para compensar."],["🥩","Proteína intacta","Aunque te des el gusto, cumple tu cuota de pollo, huevo o proteína del día."],["🍱","Batch cooking","Domingo (L–Mi): 400 g de pollo, 140 g de picadillo, 360 g de arroz y 400 g de papa. Miércoles (J–S): 380 g de pollo, 150 g de bistec, 360 g de arroz y 450 g de papa. Todo en peso cocido."]].map(([e,t,d])=>(
           <div key={t} style={{display:"flex",gap:9,padding:"8px 10px",background:"#080808",borderRadius:9}}>
             <span style={{fontSize:15}}>{e}</span>
             <div><div style={{fontSize:11,fontWeight:700,color:"#7ED8F6"}}>{t}</div><div style={{fontSize:11,color:"#999",lineHeight:1.5,marginTop:1}}>{d}</div></div>
