@@ -323,12 +323,20 @@ const NUTRI_MENUS={
   {id:"n3",time:"04:30 PM",title:"Colación",kcal:219,p:27,c:28,f:1,items:["30 g de proteína en polvo", "1 plátano", "Con agua o hielo"]},
   {id:"n4",time:"07:30 PM",title:"Cena",kcal:323,p:28,c:38,f:7,items:["200 g de claras", "2 tortillas de maíz", "200 g de verduras o ensalada + 30 g de aguacate"]},
  ]},
+ // L2–S2 = L–S desde el 31 dic 2026 (DIET2_START): batido con leche a las 7:10 y huevo a las 4:30 en la oficina. Comida y cena no cambian (ver DAY2 abajo).
 };
 // El menú lo decide el día de la semana (no se elige a mano)
 const DIET_START="2026-12-28";
-const menuKeyFor=date=>{const d=new Date(date+"T12:00:00").getDay();return date>=DIET_START?"DLMXJVS"[d]:[0,1,3,5].includes(d)?"A":"B"};
+const DIET2_START="2026-12-31";
+"LMXJVS".split("").forEach(d=>{const o=NUTRI_MENUS[d];NUTRI_MENUS[d+"2"]={...o,target:{kcal:2050,protein:170,carbs:225,fat:50},meals:[
+  "XS".includes(d)?{id:"n1",time:"07:10 AM",title:"Batido",kcal:491,p:40,c:67,f:8,items:["30 g de proteína en polvo + 40 g de avena (en seco)","250 ml de leche deslactosada normal","1 plátano"]}
+   :{id:"n1",time:"07:10 AM",title:"Batido",kcal:491,p:40,c:67,f:8,items:["1 plátano antes del gym (4:50 am)","30 g de proteína en polvo + 40 g de avena (en seco)","250 ml de leche deslactosada normal"]},
+  o.meals[1],
+  {id:"n3",time:"04:30 PM",title:"Huevo",kcal:489,p:43,c:49,f:14,items:["2 huevos enteros + 150 g de claras, revueltos","2 tortillas de maíz","150 g de papaya + 100 g de yogur griego natural"]},
+  o.meals[3]]}});
+const menuKeyFor=date=>{const d=new Date(date+"T12:00:00").getDay();return date>=DIET2_START?["D","L2","M2","X2","J2","V2","S2"][d]:date>=DIET_START?"DLMXJVS"[d]:[0,1,3,5].includes(d)?"A":"B"};
 const mealsFor=date=>NUTRI_MENUS[menuKeyFor(date)].meals;
-const NUTRI_MEALS=NUTRI_MENUS.L.meals;
+const NUTRI_MEALS=NUTRI_MENUS.L2.meals;
 const NUTRI_ZERO={kcal:0,p:0,c:0,f:0};
 const addM=(a,b,k=1)=>({kcal:a.kcal+(b.kcal||0)*k,p:a.p+(b.p||0)*k,c:a.c+(b.c||0)*k,f:a.f+(b.f||0)*k});
 const roundM=m=>({kcal:Math.round(m.kcal),p:Math.round(m.p),c:Math.round(m.c),f:Math.round(m.f)});
@@ -436,6 +444,7 @@ const FOOD_DB=[
  {n:"Queso manchego / amarillo",kw:"manchego|queso amarillo|queso chihuahua|queso gouda",k:370,p:25,c:1,f:30,pz:20,pzN:"rebanada",def:[1,"pz"]},
  {n:"Queso cottage",kw:"cottage",k:98,p:11,c:3.4,f:4.3,def:[100,"g"]},
  {n:"Crema",kw:"crema|crema [aá]cida",k:290,p:2.4,c:3,f:30,def:[1,"cda"]},
+ {n:"Leche deslactosada Alpura",kw:"leche deslactosada|leche alpura|leche deslactosada alpura",k:48,p:3.1,c:4.8,f:1.8,taza:250,def:[250,"g"]},
  {n:"Leche light / descremada",kw:"leche light|leche descremada|leche deslactosada light|leche light deslactosada",k:42,p:3.4,c:5,f:1,taza:250,def:[250,"g"]},
  {n:"Leche de almendra",kw:"leche de almendra|bebida de almendra",k:15,p:0.5,c:0.3,f:1.2,taza:250,def:[250,"g"]},
  {n:"Yogur bebible",kw:"yogur bebible|yogurt bebible|danup|yakult",k:75,p:2.8,c:12,f:1.6,pz:250,def:[1,"pz"]},
@@ -486,7 +495,7 @@ const FOOD_DB=[
 ];
 // Recetas: una palabra arma varios alimentos editables ("batido con 100 g de avena" cambia solo la avena)
 const NUTRI_RECIPES=[
- {kw:"batido|licuado|shake|colaci[oó]n|malteada de prote[ií]na",items:[["Proteína hidrolizada (scoop)",1,"pz"],["Avena en hojuelas",40,"g"],["Crema de cacahuate",20,"g"]]},
+ {kw:"batido|licuado|shake|colaci[oó]n|malteada de prote[ií]na",items:[["Proteína hidrolizada (scoop)",1,"pz"],["Avena en hojuelas",40,"g"],["Leche deslactosada Alpura",250,"g"]]},
  {kw:"s[aá]ndwich|sandwich|sincronizada",items:[["Pan blanco de caja",2,"pz"],["Jamón de pavo",2,"pz"],["Queso manchego / amarillo",1,"pz"],["Mayonesa light",1,"cda"]]},
  {kw:"huevos a la mexicana|huevos revueltos|huevo revuelto|huevo a la mexicana",items:[["Huevo entero",2,"pz"],["Jitomate / pepino",0.5,"pz"],["Aceite de oliva",1,"cdita"]]},
  {kw:"omelette|omelet|omellete",items:[["Huevo entero",2,"pz"],["Clara de huevo",2,"pz"],["Champiñones / espinaca",1,"taza"],["Aceite de oliva",1,"cdita"]]},
@@ -590,6 +599,7 @@ const NUTRI_CUTS={
 const CUT_=(()=>{const n1=[["1 tortilla",65,2,13,1],["la papaya",65,1,16,0]],n3=[["20 g de la avena",76,3,14,1],["10 g de la crema de cacahuate",59,3,2,5]],arroz=["60 g de arroz",78,2,17,0],agu=["el aguacate",96,1,5,9],papa=["½ de la papa",87,2,20,0],aceite=["½ del aceite",44,0,0,5],tost=["1 tostada",50,1,9,1],agC=["½ del aguacate",56,1,3,5],tort=["1 tortilla",65,2,13,1],agCh=["el aguacate",48,1,3,4];
   return{L:{n1,n2:[arroz,agu],n3,n4:[papa,aceite]},M:{n1,n2:[arroz],n3,n4:[tost,agC]},X:{n1,n2:[tort,agu],n3,n4:[papa,aceite]},J:{n1,n2:[["100 g de papa",87,2,20,0],agu],n3,n4:[tost,agC]},V:{n1,n2:[arroz,agCh],n3,n4:[papa,aceite]},S:{n1,n2:[arroz,agu],n3,n4:[tort]},D:{n1,n4:[tort,agCh]}}})();
 Object.assign(NUTRI_CUTS,CUT_);
+"LMXJVS".split("").forEach(d=>{const o=NUTRI_CUTS[d];NUTRI_CUTS[d+"2"]={...o,n1:[["20 g de la avena",76,3,14,1],["½ plátano",53,1,13,0]],n3:o.n1}});
 const pickCuts=(menuKey,pending,over)=>{
   const key=over.c/200>=over.f/65?"c":"f";
   const opts=[];for(const m of pending)for(const[n,kcal,p,c,f]of((NUTRI_CUTS[menuKey]||NUTRI_CUTS.A)[m.id]||[]))opts.push({meal:m.title,n,kcal,p,c,f});
@@ -598,7 +608,7 @@ const pickCuts=(menuKey,pending,over)=>{
   return{sel,got};
 };
 const nutriCoach=(tot,menu,flags,nowMin,menuKey="A")=>{
-  const T={kcal:NUTRI_TARGET.kcal,p:NUTRI_TARGET.protein,c:NUTRI_TARGET.carbs,f:NUTRI_TARGET.fat};
+  const G=menu.target||NUTRI_TARGET,T={kcal:G.kcal,p:G.protein,c:G.carbs,f:G.fat};
   const pendingAll=menu.meals.filter(m=>!flags[m.id]);
   // Una comida que pasó hace más de 90 min sin registrar se da por saltada
   const missed=pendingAll.filter(m=>mealMin(m.time)<nowMin-90);
@@ -3279,7 +3289,7 @@ const SHOP_CATS=[{id:"prot",icon:"🥩",label:"Proteína"},{id:"carb",icon:"🍚
 // Compras de la dieta vigente (28 dic 2026): lo semanal y lo que se compra una vez al mes (4 semanas)
 const SHOP_BASE=[
   {name:"Pechuga de pollo sin hueso — 1.1 kg cruda",cat:"prot"},{name:"Molida de res 90/10 (90% magra, 10% grasa) — 200 g",cat:"prot"},{name:"Bistec de res magro — 200 g",cat:"prot"},{name:"Filete de tilapia — 300 g (2 filetes)",cat:"prot"},{name:"Huevos — 14 piezas",cat:"prot"},{name:"Claras pasteurizadas — 1.25 kg",cat:"prot"},
-  {name:"Yogur griego natural sin azúcar — 700 g",cat:"lact"},
+  {name:"Yogur griego natural sin azúcar — 700 g",cat:"lact"},{name:"Leche deslactosada normal — 1.5 L",cat:"lact"},
   {name:"Tortillas de maíz — 23 piezas (~700 g)",cat:"carb"},{name:"Papa — 1 kg",cat:"carb"},
   {name:"Plátanos — 7",cat:"fruver"},{name:"Papaya — 1 de ~1.5 kg",cat:"fruver"},{name:"Aguacates medianos — 4 (2 maduros y 2 firmes)",cat:"fruver"},{name:"Brócoli — 700 g",cat:"fruver"},{name:"Calabacita — 600 g",cat:"fruver"},{name:"Jitomate — 500 g",cat:"fruver"},{name:"Pimiento y cebolla — 400 g",cat:"fruver"},{name:"Pepino — 400 g",cat:"fruver"},{name:"Zanahoria — 200 g",cat:"fruver"},{name:"Lechuga — 1 pieza",cat:"fruver"},
 ];
@@ -3287,7 +3297,7 @@ const SHOP_MONTH=[
   {name:"Arroz — 1 kg",cat:"carb"},{name:"Avena — 1 kg",cat:"carb"},{name:"Tostadas horneadas — 32 piezas",cat:"carb"},
   {name:"Atún claro en agua — 8 latas (~120 g escurridos c/u)",cat:"prot"},{name:"Proteína en polvo — 1 bote de ~900 g",cat:"prot"},
   {name:"Queso panela — 200 g (congelar en porciones de 40 g)",cat:"lact"},
-  {name:"Crema de cacahuate sin azúcar — 500 g",cat:"otro"},{name:"Aceite de oliva — 250 ml",cat:"otro"},{name:"Creatina monohidratada — 150 g (opcional)",cat:"otro"},{name:"Sal, pimienta, comino, paprika, ajo y limones — lo que falte",cat:"otro"},
+  {name:"Aceite de oliva — 250 ml",cat:"otro"},{name:"Creatina monohidratada — 150 g (opcional)",cat:"otro"},{name:"Sal, pimienta, comino, paprika, ajo y limones — lo que falte",cat:"otro"},
 ];
 function ShoppingList({ctx}){
   const{shopping,setShopping}=ctx;
@@ -3416,7 +3426,7 @@ function CuerpoNutricion({ctx}){
   // Enlace desde el aviso del asistente: ?comida=n2 abre esa comida lista para registrar
   useEffect(()=>{try{const id=window.__lifeosMeal;if(id&&menu.meals.find(m=>m.id===id)){setOpenMeal(id);window.__lifeosMeal=null;setTimeout(()=>{const el=document.getElementById("meal-"+id);el&&el.scrollIntoView({behavior:"smooth",block:"center"})},250)}}catch{}},[]);
 
-  const T={kcal:NUTRI_TARGET.kcal,p:NUTRI_TARGET.protein,c:NUTRI_TARGET.carbs,f:NUTRI_TARGET.fat};
+  const G=menu.target||NUTRI_TARGET,T={kcal:G.kcal,p:G.protein,c:G.carbs,f:G.fat};
   const hhmm=()=>{if(!isToday)return"—";const d=new Date();return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
   const setDay=fn=>setFood(p=>{const days={...(p?.days||{})};days[tod]=fn(days[tod]||[]);return{...(p||{}),days}});
   const setFlag=(id,v)=>setNutriLog(p=>({...p,[tod]:{...(p[tod]||{}),[id]:v}}));
