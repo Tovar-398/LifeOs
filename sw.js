@@ -1,4 +1,4 @@
-const CACHE = "lifeos-v50"; // subir este número en cada actualización futura fuerza la limpieza de caché vieja
+const CACHE = "lifeos-v51"; // subir este número en cada actualización futura fuerza la limpieza de caché vieja
 const ASSETS = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 
 self.addEventListener("install", e => {

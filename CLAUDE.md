@@ -2,7 +2,7 @@
 
 App personal de Eduardo: PWA instalable para gimnasio, nutrición y hábitos de salud.
 
-**Alcance (desde oct 2026):** LifeOS es la app secundaria de gym y nutrición. Finanzas, tareas, ahorros, estudio y seguimiento diario viven en el asistente personal y su Centro de Control (Notion + dashboard). No volver a agregar esas áreas aquí.
+**Alcance (desde oct 2026):** LifeOS es la app secundaria de gym y nutrición. Finanzas, tareas, ahorros, estudio y seguimiento diario viven en el asistente personal y su Panel 2027 (Notion + artifact). No volver a agregar esas áreas aquí.
 Publicada con GitHub Pages y usada desde el celular como app instalada.
 
 ## Reglas importantes
@@ -24,7 +24,7 @@ Un solo archivo React (`src/LifeOS.jsx`, sin router, sin librerías externas). T
 - Al agregar un estado nuevo hay que tocar **5 lugares**: `useState`, la carga en `loadMain`, los 3 constructores de payload (`data`, `flushRef.current`, `exportData`), `importData`, y el objeto `ctx`.
 
 ### Pantallas (constante `MODS`, navegación inferior)
-- `HoyModule` — agenda del día: próxima comida, entreno, comidas, hábitos de salud, check-in (sueño, energía, peso) y enlace al Centro de Control
+- `HoyModule` — agenda del día: próxima comida, entreno, comidas, hábitos de salud, check-in (sueño, energía, peso) y enlace al Panel 2027
 - `CuerpoModule` — `GymEntrenar` / `GymHistorial` / `GymPlanes` / `HabHabitos` (hábitos de salud)
 - `ComidasModule` — `CuerpoNutricion` (contador de macros) / `ShoppingList` / `PesoTab`
 

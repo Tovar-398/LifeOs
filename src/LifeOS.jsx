@@ -709,10 +709,10 @@ const finTips=({cards,expenses,budgets,recurring,savings,totSav,mInc,mExp,savGoa
   return tips.slice(0,8);
 };
 // Desde oct 2026 LifeOS es solo gimnasio, nutrición y hábitos de salud.
-// Finanzas, tareas, ahorros y estudio viven en el Centro de Control del asistente personal.
+// Finanzas, tareas, ahorros y estudio viven en el Panel 2027 del asistente personal.
 // El estado de los módulos retirados se sigue cargando y guardando para no perder el historial.
 const MODS=[{id:"hoy",icon:"☀️",label:"Hoy",color:"#64b4f6"},{id:"cuerpo",icon:"💪",label:"Cuerpo",color:"#ff9f45"},{id:"comidas",icon:"🍽️",label:"Comidas",color:"#30d158"}];
-const CENTRO_URL="https://claude.ai/artifact/V6j6ACdu8cpLzicd6MUgrP";
+const CENTRO_URL="https://claude.ai/artifact/9aV6AGAHrg7frCcffhTqs7";
 
 const CSS=`@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}@keyframes floatUp{0%{opacity:0;transform:translateY(6px)}25%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}@keyframes confettiFall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(110vh) rotate(720deg)}}@keyframes levelPop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
 .card{background:#121316;border:1px solid rgba(255,255,255,.07);border-radius:16px;padding:15px;animation:fadeUp .2s ease}
@@ -1057,10 +1057,10 @@ function HoyModule({ctx}){
     </div>}
     {(showCk||ckToday)&&<CheckinCard ctx={ctx}/>}
 
-    {/* Lo demás vive en el Centro de Control */}
+    {/* Lo demás vive en el Panel 2027 */}
     <a href={CENTRO_URL} target="_blank" rel="noopener noreferrer" className="card" style={{display:"flex",alignItems:"center",gap:12,textDecoration:"none",color:"inherit"}}>
       <span style={{fontSize:20}}>🧭</span>
-      <div style={{flex:1}}><div style={{fontSize:14,fontWeight:600}}>Tareas, finanzas, ahorros y estudio</div><div style={{fontSize:11,color:"#8b8f96",marginTop:2}}>Ahora viven en tu Centro de Control</div></div>
+      <div style={{flex:1}}><div style={{fontSize:14,fontWeight:600}}>Tareas, finanzas, ahorros y estudio</div><div style={{fontSize:11,color:"#8b8f96",marginTop:2}}>Ahora viven en tu Panel 2027</div></div>
       <span style={{color:"#6e727a"}}>›</span>
     </a>
   </div>);
